@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using CleanSweepUninstaller.Models;
-using CleanSweepUninstaller.Services;
+using YeclingUninstaller.Models;
+using YeclingUninstaller.Services;
 
-namespace CleanSweepTests
+namespace YeclingTests
 {
     internal class Program
     {
@@ -13,7 +13,7 @@ namespace CleanSweepTests
 
         private static int Main()
         {
-            Console.WriteLine("Running CleanSweep Uninstaller verification tests...");
+            Console.WriteLine("Running Yecling Uninstaller verification tests...");
 
             TestCommandParser();
             TestPathSafetyGuard();
@@ -105,7 +105,7 @@ namespace CleanSweepTests
             Assert(cleaned == "SuperEditor", "LeftoverScanner cleans version & architecture suffixes");
 
             // Create isolated temp folder simulating leftover install dir
-            string tempInstallDir = Path.Combine(Path.GetTempPath(), "CleanSweepUnitTestApp_" + Guid.NewGuid().ToString("N"));
+            string tempInstallDir = Path.Combine(Path.GetTempPath(), "YeclingUnitTestApp_" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(tempInstallDir);
             File.WriteAllText(Path.Combine(tempInstallDir, "dummy.txt"), "leftover data");
 
@@ -113,8 +113,8 @@ namespace CleanSweepTests
             {
                 InstalledApp fakeApp = new InstalledApp
                 {
-                    DisplayName = "CleanSweepUnitTestApp 1.0",
-                    Publisher = "CleanSweepTests",
+                    DisplayName = "YeclingUnitTestApp 1.0",
+                    Publisher = "YeclingTests",
                     InstallLocation = tempInstallDir,
                     SourceType = AppSourceType.DesktopWin32
                 };
@@ -148,7 +148,7 @@ namespace CleanSweepTests
 
         private static void TestRecentUninstallsService()
         {
-            string tempFile = Path.Combine(Path.GetTempPath(), "cleansweep_recent_" + Guid.NewGuid().ToString("N") + ".tsv");
+            string tempFile = Path.Combine(Path.GetTempPath(), "yecling_recent_" + Guid.NewGuid().ToString("N") + ".tsv");
             try
             {
                 RecentUninstallsService svc = new RecentUninstallsService(tempFile);
@@ -209,8 +209,8 @@ namespace CleanSweepTests
 
         private static void TestExportService()
         {
-            string csvPath = Path.Combine(Path.GetTempPath(), "cleansweep_test.csv");
-            string jsonPath = Path.Combine(Path.GetTempPath(), "cleansweep_test.json");
+            string csvPath = Path.Combine(Path.GetTempPath(), "yecling_test.csv");
+            string jsonPath = Path.Combine(Path.GetTempPath(), "yecling_test.json");
             try
             {
                 List<InstalledApp> sample = new List<InstalledApp>

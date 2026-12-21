@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Security.Principal;
 using Microsoft.Win32;
 
-namespace CleanSweepUninstaller.Services
+namespace YeclingUninstaller.Services
 {
     public static class AdminHelper
     {

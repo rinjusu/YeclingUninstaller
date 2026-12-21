@@ -4,10 +4,10 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Threading;
 using System.Windows;
-using CleanSweepUninstaller.Models;
-using CleanSweepUninstaller.Services;
+using YeclingUninstaller.Models;
+using YeclingUninstaller.Services;
 
-namespace CleanSweepUninstaller.Views
+namespace YeclingUninstaller.Views
 {
     public class BatchQueueItem : INotifyPropertyChanged
     {

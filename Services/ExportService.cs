@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using CleanSweepUninstaller.Models;
+using YeclingUninstaller.Models;
 
-namespace CleanSweepUninstaller.Services
+namespace YeclingUninstaller.Services
 {
     public static class ExportService
     {

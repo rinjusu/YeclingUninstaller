@@ -4,10 +4,10 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using CleanSweepUninstaller.Models;
+using YeclingUninstaller.Models;
 using Microsoft.Win32;
 
-namespace CleanSweepUninstaller.Services
+namespace YeclingUninstaller.Services
 {
     public class LeftoverCleanReport
     {

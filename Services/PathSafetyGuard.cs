@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace CleanSweepUninstaller.Services
+namespace YeclingUninstaller.Services
 {
     public static class PathSafetyGuard
     {

@@ -7,10 +7,10 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using CleanSweepUninstaller.Models;
+using YeclingUninstaller.Models;
 using Microsoft.Win32;
 
-namespace CleanSweepUninstaller.Services
+namespace YeclingUninstaller.Services
 {
     public class UninstallResult
     {
@@ -1018,7 +1018,7 @@ namespace CleanSweepUninstaller.Services
             {
                 string backupDir = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "CleanSweepUninstaller",
+                    "YeclingUninstaller",
                     "Backups");
                 Directory.CreateDirectory(backupDir);
 

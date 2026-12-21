@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using CleanSweepUninstaller.Models;
+using YeclingUninstaller.Models;
 using Microsoft.Win32;
 
-namespace CleanSweepUninstaller.Services
+namespace YeclingUninstaller.Services
 {
     public class StartupManagerService
     {

@@ -1,8 +1,8 @@
-<Window x:Class="CleanSweepUninstaller.MainWindow"
+<Window x:Class="YeclingUninstaller.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="CleanSweep Uninstaller"
-        Icon="pack://application:,,,/CleanSweepUninstaller;component/Assets/app.ico"
+        Title="Yecling Uninstaller"
+        Icon="pack://application:,,,/YeclingUninstaller;component/Assets/app.ico"
         Height="700" Width="1160"
         MinHeight="500" MinWidth="840"
         WindowStartupLocation="CenterScreen"
@@ -37,7 +37,7 @@
                 <MenuItem x:Name="MenuRunAsAdmin" Header="Restart as _Administrator" Click="AdminBtn_Click"/>
             </MenuItem>
             <MenuItem Header="_Help">
-                <MenuItem Header="_About CleanSweep Uninstaller" Click="About_Click"/>
+                <MenuItem Header="_About Yecling Uninstaller" Click="About_Click"/>
             </MenuItem>
         </Menu>
 

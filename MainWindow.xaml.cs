@@ -9,12 +9,12 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using CleanSweepUninstaller.Models;
-using CleanSweepUninstaller.Services;
-using CleanSweepUninstaller.Views;
+using YeclingUninstaller.Models;
+using YeclingUninstaller.Services;
+using YeclingUninstaller.Views;
 using Microsoft.Win32;
 
-namespace CleanSweepUninstaller
+namespace YeclingUninstaller
 {
     public partial class MainWindow : Window
     {
@@ -52,14 +52,14 @@ namespace CleanSweepUninstaller
         {
             if (AdminHelper.IsAdministrator())
             {
-                Title = "CleanSweep Uninstaller (Administrator)";
+                Title = "Yecling Uninstaller (Administrator)";
                 AdminBtnText.Text = "Administrator";
                 AdminBtn.IsEnabled = false;
                 MenuRunAsAdmin.IsEnabled = false;
             }
             else
             {
-                Title = "CleanSweep Uninstaller";
+                Title = "Yecling Uninstaller";
                 AdminBtnText.Text = "Run as Admin";
                 AdminBtn.IsEnabled = true;
                 MenuRunAsAdmin.IsEnabled = true;
@@ -623,11 +623,8 @@ namespace CleanSweepUninstaller
 
         private void About_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(this,
-                "CleanSweep Uninstaller v1.0\n\nNative Windows software uninstaller with batch uninstall, leftover cleanup, and startup management.",
-                "About CleanSweep Uninstaller",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            AboutWindow about = new AboutWindow { Owner = this };
+            about.ShowDialog();
         }
 
         private void StartupGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)

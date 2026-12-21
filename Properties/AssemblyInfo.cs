@@ -2,12 +2,12 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
 
-[assembly: AssemblyTitle("CleanSweep Uninstaller")]
+[assembly: AssemblyTitle("Yecling Uninstaller")]
 [assembly: AssemblyDescription("Fast native Windows software uninstaller with batch uninstall, leftover cleanup, and startup management.")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("CleanSweep")]
-[assembly: AssemblyProduct("CleanSweep Uninstaller")]
-[assembly: AssemblyCopyright("Copyright © 2026")]
+[assembly: AssemblyCompany("rinjusu")]
+[assembly: AssemblyProduct("Yecling Uninstaller")]
+[assembly: AssemblyCopyright("Copyright © 2026 rinjusu")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 [assembly: ComVisible(false)]

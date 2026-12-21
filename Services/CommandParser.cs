@@ -1,9 +1,9 @@
 using System;
 using System.IO;
 using System.Text.RegularExpressions;
-using CleanSweepUninstaller.Models;
+using YeclingUninstaller.Models;
 
-namespace CleanSweepUninstaller.Services
+namespace YeclingUninstaller.Services
 {
     public class ParsedCommand
     {

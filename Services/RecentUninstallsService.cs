@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using CleanSweepUninstaller.Models;
+using YeclingUninstaller.Models;
 
-namespace CleanSweepUninstaller.Services
+namespace YeclingUninstaller.Services
 {
     public class RecentUninstallRecord
     {
@@ -47,7 +47,7 @@ namespace CleanSweepUninstaller.Services
         {
             string dir = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "CleanSweepUninstaller");
+                "YeclingUninstaller");
             _storageFile = Path.Combine(dir, "recent_uninstalls.tsv");
         }
 

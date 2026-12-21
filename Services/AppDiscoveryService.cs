@@ -5,10 +5,10 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
-using CleanSweepUninstaller.Models;
+using YeclingUninstaller.Models;
 using Microsoft.Win32;
 
-namespace CleanSweepUninstaller.Services
+namespace YeclingUninstaller.Services
 {
     public class AppDiscoveryService
     {

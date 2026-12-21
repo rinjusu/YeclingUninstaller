@@ -4,8 +4,8 @@
     <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
     <OutputType>Exe</OutputType>
-    <RootNamespace>CleanSweepTests</RootNamespace>
-    <AssemblyName>CleanSweepTests</AssemblyName>
+    <RootNamespace>YeclingTests</RootNamespace>
+    <AssemblyName>YeclingTests</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FrameworkPathOverride Condition="!Exists('$(MSBuildProgramFiles32)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll')">$(SystemRoot)\Microsoft.NET\Framework64\v4.0.30319</FrameworkPathOverride>
     <OutputPath>bin\Release\</OutputPath>
@@ -16,8 +16,8 @@
     <Reference Include="System.Core" />
     <Reference Include="PresentationCore" />
     <Reference Include="WindowsBase" />
-    <Reference Include="CleanSweepUninstaller">
-      <HintPath>..\bin\Release\CleanSweepUninstaller.exe</HintPath>
+    <Reference Include="YeclingUninstaller">
+      <HintPath>..\bin\Release\YeclingUninstaller.exe</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>

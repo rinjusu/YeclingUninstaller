@@ -2,10 +2,10 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using CleanSweepUninstaller.Models;
-using CleanSweepUninstaller.Services;
+using YeclingUninstaller.Models;
+using YeclingUninstaller.Services;
 
-namespace CleanSweepUninstaller.Views
+namespace YeclingUninstaller.Views
 {
     public partial class CustomLeftoverScanWindow : Window
     {

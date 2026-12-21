@@ -7,9 +7,9 @@ using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using CleanSweepUninstaller.Models;
+using YeclingUninstaller.Models;
 
-namespace CleanSweepUninstaller.Services
+namespace YeclingUninstaller.Services
 {
     public static class IconHelper
     {

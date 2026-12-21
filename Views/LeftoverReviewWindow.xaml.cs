@@ -4,10 +4,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
-using CleanSweepUninstaller.Models;
-using CleanSweepUninstaller.Services;
+using YeclingUninstaller.Models;
+using YeclingUninstaller.Services;
 
-namespace CleanSweepUninstaller.Views
+namespace YeclingUninstaller.Views
 {
     public partial class LeftoverReviewWindow : Window
     {

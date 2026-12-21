@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace CleanSweepUninstaller
+namespace YeclingUninstaller
 {
     public partial class App : Application
     {

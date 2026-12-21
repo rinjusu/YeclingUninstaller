@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Windows.Media;
 
-namespace CleanSweepUninstaller.Models
+namespace YeclingUninstaller.Models
 {
     public enum AppSourceType
     {

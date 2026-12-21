@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace CleanSweepUninstaller.Models
+namespace YeclingUninstaller.Models
 {
     public enum StartupLocationType
     {
