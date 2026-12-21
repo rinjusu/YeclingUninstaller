@@ -1,0 +1,68 @@
+<Window x:Class="CleanSweepUninstaller.Views.CustomLeftoverScanWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Leftover History &amp; Custom Scan"
+        Icon="pack://application:,,,/CleanSweepUninstaller;component/Assets/app.ico"
+        Height="480" Width="760"
+        MinHeight="380" MinWidth="580"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource WinBg}"
+        Foreground="{StaticResource WinText}"
+        FontFamily="Segoe UI" FontSize="12">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Custom Scan by Name -->
+        <GroupBox Grid.Row="0" Header="Scan Any App by Name (even if already uninstalled)">
+            <Grid Margin="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="App Name:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox x:Name="AppNameBox" Grid.Column="1" Height="24" Padding="4,2" VerticalContentAlignment="Center"
+                         ToolTip="Example: WinRAR, Adobe Reader, Kate" Margin="0,0,10,0"/>
+                <TextBlock Grid.Column="2" Text="Folder (optional):" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox x:Name="FolderBox" Grid.Column="3" Height="24" Padding="4,2" VerticalContentAlignment="Center"
+                         ToolTip="Optional install folder path, e.g. C:\Program Files\WinRAR" Margin="0,0,8,0"/>
+                <Button Grid.Column="4" Content="Scan Now" Style="{StaticResource NativeButton}" FontWeight="SemiBold" Click="ScanCustom_Click"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Recently Uninstalled Apps History -->
+        <GroupBox Grid.Row="1" Header="Recently Uninstalled Apps (double-click to re-scan leftovers)">
+            <DataGrid x:Name="HistoryGrid" Style="{StaticResource NativeDataGrid}" IsReadOnly="True"
+                      MouseDoubleClick="HistoryGrid_MouseDoubleClick"
+                      SelectionChanged="HistoryGrid_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Uninstalled At" Binding="{Binding FormattedDate}" Width="120"/>
+                    <DataGridTextColumn Header="Application" Binding="{Binding DisplayName}" Width="*"/>
+                    <DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}" Width="150"/>
+                    <DataGridTextColumn Header="Install Folder" Binding="{Binding InstallLocation}" Width="220"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <!-- Footer -->
+        <Grid Grid.Row="2" Margin="0,6,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="RemoveHistoryBtn" Grid.Column="0" HorizontalAlignment="Left" Content="Remove Selected from History"
+                    Style="{StaticResource NativeButton}" Click="RemoveHistory_Click" IsEnabled="False"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="ScanSelectedBtn" Content="Scan Selected" Style="{StaticResource NativeButton}"
+                        FontWeight="SemiBold" Click="ScanSelected_Click" IsEnabled="False" Margin="0,0,8,0" MinWidth="105"/>
+                <Button Content="Close" Style="{StaticResource NativeButton}" Click="Close_Click" MinWidth="75"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

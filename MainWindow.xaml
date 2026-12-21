@@ -1,0 +1,377 @@
+<Window x:Class="CleanSweepUninstaller.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CleanSweep Uninstaller"
+        Icon="pack://application:,,,/CleanSweepUninstaller;component/Assets/app.ico"
+        Height="700" Width="1160"
+        MinHeight="500" MinWidth="840"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WinBg}"
+        Foreground="{StaticResource WinText}"
+        FontFamily="Segoe UI" FontSize="12"
+        KeyDown="Window_KeyDown">
+    <DockPanel>
+        <!-- Classic Windows Top Menu Bar -->
+        <Menu DockPanel.Dock="Top" Background="#F5F5F5" BorderBrush="#D9D9D9" BorderThickness="0,0,0,1">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Refresh List" InputGestureText="F5" Click="Refresh_Click"/>
+                <MenuItem Header="_Export List (CSV / JSON)..." Click="Export_Click"/>
+                <Separator/>
+                <MenuItem Header="E_xit" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Operations">
+                <MenuItem Header="_Uninstall..." Click="UninstallSelected_Click"/>
+                <MenuItem Header="_Quiet / Silent Uninstall..." Click="QuietUninstallSelected_Click"/>
+                <MenuItem Header="_Batch Uninstall Selected..." Click="BatchUninstall_Click"/>
+                <Separator/>
+                <MenuItem Header="_Scan for Leftovers..." Click="ScanLeftovers_Click"/>
+                <MenuItem Header="Leftover _History / Custom Scan..." Click="LeftoverHistory_Click"/>
+                <MenuItem Header="_Force Remove Registry Entry..." Click="ForceRemove_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Tools">
+                <MenuItem Header="Open Install _Folder" Click="OpenFolder_Click"/>
+                <MenuItem Header="Open in _Registry Editor" Click="OpenRegEdit_Click"/>
+                <MenuItem Header="Copy Uninstall _Command" Click="CopyUninstallCmd_Click"/>
+                <Separator/>
+                <MenuItem Header="_System Restore..." Click="SystemRestore_Click"/>
+                <MenuItem x:Name="MenuRunAsAdmin" Header="Restart as _Administrator" Click="AdminBtn_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About CleanSweep Uninstaller" Click="About_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Classic Windows StatusBar -->
+        <StatusBar DockPanel.Dock="Bottom" Background="#F0F0F0" BorderBrush="#D0D0D0" BorderThickness="0,1,0,0" Height="24">
+            <StatusBar.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+                </ItemsPanelTemplate>
+            </StatusBar.ItemsPanel>
+            <StatusBarItem Grid.Column="0">
+                <TextBlock x:Name="StatusText" Text="Ready" TextTrimming="CharacterEllipsis"/>
+            </StatusBarItem>
+            <Separator Grid.Column="1"/>
+            <StatusBarItem Grid.Column="2" Padding="6,0">
+                <TextBlock x:Name="StatusSelectedApp" Text="No app selected" Foreground="{StaticResource WinTextMuted}"/>
+            </StatusBarItem>
+            <Separator Grid.Column="3"/>
+            <StatusBarItem Grid.Column="4" Padding="6,0">
+                <TextBlock x:Name="StatusTotals" Text="0 apps"/>
+            </StatusBarItem>
+            <StatusBarItem Grid.Column="5" Padding="4,0">
+                <ProgressBar x:Name="LoadingProgress" Width="110" Height="12" IsIndeterminate="True" Visibility="Collapsed"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- Main Native TabControl -->
+        <TabControl Margin="6,6,6,4" Background="{StaticResource WinBg}" BorderBrush="{StaticResource WinBorder}">
+            <!-- TAB 1: Installed Applications -->
+            <TabItem Header="Installed Applications" Padding="10,4">
+                <Grid Margin="6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="210"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left Native GroupBox Sidebar -->
+                    <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <GroupBox Header="Search">
+                                <StackPanel>
+                                    <TextBox x:Name="AppSearchBox" Height="24" Padding="4,2" VerticalContentAlignment="Center"
+                                             TextChanged="AppSearchBox_TextChanged" ToolTip="Search by name, publisher, path, or registry key (Ctrl+F)"/>
+                                    <Button Content="Clear Search" Style="{StaticResource NativeButton}" Margin="0,5,0,0" Click="ClearSearch_Click"/>
+                                </StackPanel>
+                            </GroupBox>
+
+                            <GroupBox Header="Categories">
+                                <StackPanel>
+                                    <RadioButton x:Name="FilterAll" Content="All Applications" IsChecked="True" GroupName="CategoryFilter" Margin="0,2" Checked="Filter_Changed"/>
+                                    <RadioButton x:Name="FilterWin32" Content="Desktop (Win32)" GroupName="CategoryFilter" Margin="0,2" Checked="Filter_Changed"/>
+                                    <RadioButton x:Name="FilterStore" Content="Microsoft Store" GroupName="CategoryFilter" Margin="0,2" Checked="Filter_Changed"/>
+                                    <RadioButton x:Name="FilterLarge" Content="Large Apps (&gt; 100 MB)" GroupName="CategoryFilter" Margin="0,2" Checked="Filter_Changed"/>
+                                    <RadioButton x:Name="FilterRecent" Content="Installed Last 30 Days" GroupName="CategoryFilter" Margin="0,2" Checked="Filter_Changed"/>
+                                    <RadioButton x:Name="FilterOrphaned" Content="Orphaned / Broken" GroupName="CategoryFilter" Margin="0,2" Checked="Filter_Changed"/>
+                                </StackPanel>
+                            </GroupBox>
+
+                            <GroupBox Header="Filtering">
+                                <StackPanel>
+                                    <CheckBox x:Name="ShowSystemCheck" Content="Show system components" Margin="0,2" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
+                                    <CheckBox x:Name="ShowUpdatesCheck" Content="Show Windows updates" Margin="0,2" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
+                                </StackPanel>
+                            </GroupBox>
+
+                            <GroupBox Header="Selection">
+                                <StackPanel>
+                                    <TextBlock x:Name="SummarySelectedCount" Text="Selected: 0" Margin="0,0,0,5" Foreground="{StaticResource WinTextMuted}"/>
+                                    <Button Content="Select Visible" Style="{StaticResource NativeButton}" Margin="0,0,0,4" Click="SelectAllVisible_Click"/>
+                                    <Button Content="Clear Selection" Style="{StaticResource NativeButton}" Click="ClearSelection_Click"/>
+                                </StackPanel>
+                            </GroupBox>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Right Main Content -->
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Flat Native Action Toolbar -->
+                        <Border Grid.Row="0" Background="#F7F7F7" BorderBrush="{StaticResource WinBorder}" BorderThickness="1,1,1,0" Padding="4,3">
+                            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Style="{StaticResource ToolbarButton}" Click="Refresh_Click">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Viewbox Width="13" Height="13" Margin="0,0,4,0">
+                                            <Canvas Width="16" Height="16">
+                                                <Path Data="M13.5,8 A5.5,5.5 0 1,1 11.9,4.1" Stroke="#2D2D2D" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Fill="Transparent"/>
+                                                <Path Data="M12.6,1.6 L12.6,4.8 L9.4,4.8" Stroke="#2D2D2D" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <TextBlock Text="Refresh" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Rectangle Width="1" Height="16" Fill="#D0D0D0" Margin="3,0"/>
+
+                                <Button x:Name="UninstallBtn" Style="{StaticResource ToolbarButton}" FontWeight="SemiBold" Click="UninstallSelected_Click" IsEnabled="False">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Viewbox Width="13" Height="13" Margin="0,0,4,0">
+                                            <Canvas Width="16" Height="16">
+                                                <Path Data="M2.5,4 H13.5 M6,4 V2.5 H10 V4 M4,4 L4.7,13.5 H11.3 L12,4 M6.5,6.5 V11.5 M9.5,6.5 V11.5" Stroke="#2D2D2D" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <TextBlock Text="Uninstall" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="QuietUninstallBtn" Style="{StaticResource ToolbarButton}" Click="QuietUninstallSelected_Click" IsEnabled="False">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Viewbox Width="13" Height="13" Margin="0,0,4,0">
+                                            <Canvas Width="16" Height="16">
+                                                <Path Data="M2.5,4 H13.5 M6,4 V2.5 H10 V4 M4,4 L4.7,13.5 H11.3 L12,4" Stroke="#2D2D2D" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"/>
+                                                <Path Data="M8.8,6.2 L6.8,9 H9.2 L7.2,11.8" Stroke="#2D2D2D" StrokeThickness="1.3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <TextBlock Text="Uninstall Quietly" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="BatchUninstallBtn" Style="{StaticResource ToolbarButton}" Click="BatchUninstall_Click" IsEnabled="False">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Viewbox Width="13" Height="13" Margin="0,0,4,0">
+                                            <Canvas Width="16" Height="16">
+                                                <Path Data="M2,4 H10 M4.5,4 V2.5 H7.5 V4 M3,4 L3.5,12 H8.5 L9,4" Stroke="#2D2D2D" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"/>
+                                                <Path Data="M11,6.5 H14 M11,9.5 H14 M11,12.5 H14" Stroke="#2D2D2D" StrokeThickness="1.4" StrokeStartLineCap="Round" Fill="Transparent"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <TextBlock x:Name="BatchUninstallText" Text="Batch Uninstall (0)" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Rectangle Width="1" Height="16" Fill="#D0D0D0" Margin="3,0"/>
+
+                                <Button x:Name="ScanLeftoversBtn" Style="{StaticResource ToolbarButton}" Click="ScanLeftovers_Click" IsEnabled="False">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Viewbox Width="13" Height="13" Margin="0,0,4,0">
+                                            <Canvas Width="16" Height="16">
+                                                <Ellipse Canvas.Left="2" Canvas.Top="2" Width="8.5" Height="8.5" Stroke="#2D2D2D" StrokeThickness="1.5" Fill="Transparent"/>
+                                                <Path Data="M9.6,9.6 L13.8,13.8" Stroke="#2D2D2D" StrokeThickness="1.6" StrokeStartLineCap="Round" Fill="Transparent"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <TextBlock Text="Scan Leftovers" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button Style="{StaticResource ToolbarButton}" Click="LeftoverHistory_Click"
+                                        ToolTip="Re-scan recently uninstalled apps or scan any app by name (e.g. WinRAR)">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Viewbox Width="13" Height="13" Margin="0,0,4,0">
+                                            <Canvas Width="16" Height="16">
+                                                <Path Data="M2.5,8 A5.5,5.5 0 1,1 4.1,11.9" Stroke="#2D2D2D" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Fill="Transparent"/>
+                                                <Path Data="M2,5.5 L2.5,8.2 L5.2,7.4" Stroke="#2D2D2D" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"/>
+                                                <Path Data="M8,5 V8.2 L10.2,9.6" Stroke="#2D2D2D" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <TextBlock Text="Leftover History" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="ForceRemoveBtn" Style="{StaticResource ToolbarButton}" Click="ForceRemove_Click" IsEnabled="False">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Viewbox Width="13" Height="13" Margin="0,0,4,0">
+                                            <Canvas Width="16" Height="16">
+                                                <Path Data="M8,2 L14,13 H2 Z" Stroke="#2D2D2D" StrokeThickness="1.4" StrokeLineJoin="Round" Fill="Transparent"/>
+                                                <Path Data="M8,6.2 V9.4 M8,11.2 V11.4" Stroke="#2D2D2D" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <TextBlock Text="Force Remove" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Rectangle Width="1" Height="16" Fill="#D0D0D0" Margin="3,0"/>
+
+                                <Button x:Name="OpenFolderBtn" Style="{StaticResource ToolbarButton}" Click="OpenFolder_Click" IsEnabled="False">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Viewbox Width="13" Height="13" Margin="0,0,4,0">
+                                            <Canvas Width="16" Height="16">
+                                                <Path Data="M1.8,4 H6.2 L7.6,5.6 H14.2 V13 H1.8 Z" Stroke="#2D2D2D" StrokeThickness="1.4" StrokeLineJoin="Round" Fill="Transparent"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <TextBlock Text="Open Folder" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="OpenRegEditBtn" Style="{StaticResource ToolbarButton}" Click="OpenRegEdit_Click" IsEnabled="False">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Viewbox Width="13" Height="13" Margin="0,0,4,0">
+                                            <Canvas Width="16" Height="16">
+                                                <Rectangle Canvas.Left="2" Canvas.Top="8.5" Width="4.2" Height="4.2" Fill="Transparent" Stroke="#2D2D2D" StrokeThickness="1.2"/>
+                                                <Rectangle Canvas.Left="7.8" Canvas.Top="8.5" Width="4.2" Height="4.2" Fill="Transparent" Stroke="#2D2D2D" StrokeThickness="1.2"/>
+                                                <Rectangle Canvas.Left="4.9" Canvas.Top="3" Width="4.2" Height="4.2" Fill="Transparent" Stroke="#2D2D2D" StrokeThickness="1.2"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <TextBlock Text="RegEdit" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="AdminBtn" Style="{StaticResource ToolbarButton}" Click="AdminBtn_Click">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Viewbox Width="13" Height="13" Margin="0,0,4,0">
+                                            <Canvas Width="16" Height="16">
+                                                <Path Data="M8,1.5 L13.5,3.5 V7.8 C13.5,11.2 11,13.5 8,14.5 C5,13.5 2.5,11.2 2.5,7.8 V3.5 Z" Stroke="#2D2D2D" StrokeThickness="1.4" StrokeLineJoin="Round" Fill="Transparent"/>
+                                                <Path Data="M8,2.2 V13.8 M3,7.8 H13" Stroke="#2D2D2D" StrokeThickness="1.0" Fill="Transparent"/>
+                                            </Canvas>
+                                        </Viewbox>
+                                        <TextBlock x:Name="AdminBtnText" Text="Run as Admin" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </WrapPanel>
+                        </Border>
+
+                        <!-- Dense Native Applications List -->
+                        <DataGrid x:Name="AppsGrid" Grid.Row="1" Style="{StaticResource NativeDataGrid}"
+                                  SelectionChanged="AppsGrid_SelectionChanged"
+                                  MouseDoubleClick="AppsGrid_MouseDoubleClick">
+                            <DataGrid.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Uninstall..." Click="UninstallSelected_Click"/>
+                                    <MenuItem Header="Quiet / Silent Uninstall..." Click="QuietUninstallSelected_Click"/>
+                                    <MenuItem Header="Scan for Leftovers..." Click="ScanLeftovers_Click"/>
+                                    <Separator/>
+                                    <MenuItem Header="Force Remove Registry Entry..." Click="ForceRemove_Click"/>
+                                    <Separator/>
+                                    <MenuItem Header="Open Install Folder" Click="OpenFolder_Click"/>
+                                    <MenuItem Header="Open in Registry Editor (RegEdit)" Click="OpenRegEdit_Click"/>
+                                    <MenuItem Header="Copy Uninstall Command" Click="CopyUninstallCmd_Click"/>
+                                    <MenuItem Header="Search Online" Click="SearchOnline_Click"/>
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="" Width="26">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                      Click="RowCheckBox_Click"
+                                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="Name" Width="*" MinWidth="220" SortMemberPath="DisplayName">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Image Source="{Binding Icon}" Width="16" Height="16" Margin="0,0,6,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                                <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}" Width="180" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Version" Binding="{Binding DisplayVersion}" Width="100" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Install Date" Binding="{Binding FormattedInstallDate}" SortMemberPath="InstallDate" Width="88" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Size" Binding="{Binding FormattedSize}" SortMemberPath="EstimatedSizeBytes" Width="82" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Type" Binding="{Binding InstallerBadge}" Width="72" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Source" Binding="{Binding SourceLabel}" Width="96" IsReadOnly="True"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- Compact Bottom Details Strip -->
+                        <Border Grid.Row="2" Background="#F7F7F7" BorderBrush="{StaticResource WinBorder}" BorderThickness="1,0,1,1" Padding="8,5">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="DetailInstallLocation" Grid.Row="0" Grid.Column="0" Text="Install Folder: —" Foreground="{StaticResource WinTextMuted}" TextTrimming="CharacterEllipsis" Margin="0,0,10,1"/>
+                                <TextBlock x:Name="DetailRegistryPath" Grid.Row="0" Grid.Column="1" Text="Registry Key: —" Foreground="{StaticResource WinTextMuted}" TextTrimming="CharacterEllipsis" Margin="0,0,0,1"/>
+                                <TextBlock x:Name="DetailUninstallCmd" Grid.Row="1" Grid.ColumnSpan="2" Text="Uninstall Command: —" Foreground="{StaticResource WinTextMuted}" TextTrimming="CharacterEllipsis"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 2: Startup Manager -->
+            <TabItem Header="Startup Manager" Padding="10,4">
+                <Grid Margin="6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#F7F7F7" BorderBrush="{StaticResource WinBorder}" BorderThickness="1,1,1,0" Padding="4,3">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                <Button Content="Refresh" Style="{StaticResource ToolbarButton}" Click="Refresh_Click"/>
+                                <Rectangle Width="1" Height="16" Fill="#D0D0D0" Margin="4,0"/>
+                                <Button x:Name="ToggleStartupBtn" Content="Disable / Enable" Style="{StaticResource ToolbarButton}" FontWeight="SemiBold" Click="ToggleStartup_Click" IsEnabled="False"/>
+                                <Button x:Name="OpenStartupLocBtn" Content="Open File Location" Style="{StaticResource ToolbarButton}" Click="OpenStartupLocation_Click" IsEnabled="False"/>
+                                <Button x:Name="DeleteStartupBtn" Content="Delete Entry" Style="{StaticResource ToolbarButton}" Click="DeleteStartup_Click" IsEnabled="False"/>
+                            </StackPanel>
+                            <TextBlock x:Name="StartupSubtitle" Grid.Column="1" VerticalAlignment="Center" Margin="12,0,6,0"
+                                       Foreground="{StaticResource WinTextMuted}" Text="Startup entries"/>
+                        </Grid>
+                    </Border>
+
+                    <DataGrid x:Name="StartupGrid" Grid.Row="1" Style="{StaticResource NativeDataGrid}"
+                              IsReadOnly="True" SelectionChanged="StartupGrid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="80"/>
+                            <DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}" Width="180"/>
+                            <DataGridTextColumn Header="Location" Binding="{Binding LocationLabel}" Width="170"/>
+                            <DataGridTextColumn Header="Command / Path" Binding="{Binding Command}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="2" Margin="2,5,0,0" Foreground="{StaticResource WinTextMuted}"
+                               Text="Disabling uses Windows' native StartupApproved state, matching Task Manager so entries can be re-enabled anytime."/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

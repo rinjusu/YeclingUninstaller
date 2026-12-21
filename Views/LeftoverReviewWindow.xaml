@@ -1,0 +1,90 @@
+<Window x:Class="CleanSweepUninstaller.Views.LeftoverReviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Leftover Scanner &amp; Cleaner"
+        Icon="pack://application:,,,/CleanSweepUninstaller;component/Assets/app.ico"
+        Height="520" Width="860"
+        MinHeight="380" MinWidth="680"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource WinBg}"
+        Foreground="{StaticResource WinText}"
+        FontFamily="Segoe UI" FontSize="12">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock x:Name="TitleText" FontSize="14" FontWeight="SemiBold" Text="Leftover Items Found"/>
+            <TextBlock x:Name="SubtitleText" Foreground="{StaticResource WinTextMuted}" Margin="0,3,0,0"
+                       TextWrapping="Wrap"
+                       Text="Review remaining folders, shortcuts, and registry entries. Registry keys are automatically backed up before removal."/>
+        </StackPanel>
+
+        <!-- Action / Selection Row -->
+        <Grid Grid.Row="1" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <Button Content="Select Safe Only" Style="{StaticResource NativeButton}" Click="SelectSafe_Click" Margin="0,0,6,0"/>
+                <Button Content="Select All" Style="{StaticResource NativeButton}" Click="SelectAll_Click" Margin="0,0,6,0"/>
+                <Button Content="Select None" Style="{StaticResource NativeButton}" Click="SelectNone_Click"/>
+            </StackPanel>
+            <CheckBox x:Name="RecycleBinCheckBox" Grid.Column="2" IsChecked="True"
+                      VerticalAlignment="Center" Margin="16,0,0,0"
+                      Content="Move files/folders to Recycle Bin (safer)"/>
+        </Grid>
+
+        <!-- Leftovers Table -->
+        <DataGrid x:Name="LeftoversGrid" Grid.Row="2" Style="{StaticResource NativeDataGrid}" IsReadOnly="False">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="" Width="28">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      Click="RowCheckBox_Click"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Type" Binding="{Binding TypeLabel}" Width="68" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Safety" Binding="{Binding ConfidenceLabel}" Width="64" IsReadOnly="True"/>
+                <DataGridTemplateColumn Header="Path" Width="*" MinWidth="240" SortMemberPath="Path">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Path}" ToolTip="{Binding Path}"
+                                       TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Size" Binding="{Binding FormattedSize}" Width="78" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="165" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="95" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Footer -->
+        <Grid Grid.Row="3" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="SummaryText" Grid.Column="0" VerticalAlignment="Center"
+                       Foreground="{StaticResource WinTextMuted}" TextTrimming="CharacterEllipsis" Margin="0,0,16,0"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="RebootDeleteButton" Content="Delete Locked on Reboot" Style="{StaticResource NativeButton}"
+                        Click="ScheduleRebootDelete_Click" IsEnabled="False" Margin="0,0,8,0"
+                        ToolTip="Schedule locked files/folders (like Explorer shell extensions) to be deleted automatically on next Windows restart"/>
+                <Button x:Name="CleanButton" Content="Clean Selected" Style="{StaticResource NativeButton}"
+                        FontWeight="SemiBold" Click="CleanSelected_Click" Margin="0,0,8,0" MinWidth="112"/>
+                <Button Content="Close" Style="{StaticResource NativeButton}" Click="Close_Click" MinWidth="78"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
