@@ -1,0 +1,57 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build YeclingUninstaller (Release)
+        run: msbuild YeclingUninstaller.csproj /p:Configuration=Release /t:Rebuild /v:minimal
+
+      - name: Build and run tests
+        run: |
+          msbuild Tests\YeclingTests.csproj /p:Configuration=Release /t:Rebuild /v:minimal
+          .\Tests\bin\Release\YeclingTests.exe
+
+      - name: Compute SHA-256 checksum
+        id: hash
+        shell: pwsh
+        run: |
+          $sha = (Get-FileHash -Path "bin\Release\YeclingUninstaller.exe" -Algorithm SHA256).Hash
+          Write-Host "SHA-256: $sha"
+          "sha256=$sha" >> $env:GITHUB_OUTPUT
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: YeclingUninstaller-win-x64
+          path: bin\Release\YeclingUninstaller.exe
+
+      - name: Create GitHub Release (on version tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: bin\Release\YeclingUninstaller.exe
+          generate_release_notes: true
+          body: |
+            ### Verification
+            - **SHA-256 (`YeclingUninstaller.exe`):** `${{ steps.hash.outputs.sha256 }}`
+
+            > **Note:** Because this release is unsigned, Windows SmartScreen may show *"Windows protected your PC"*. Click **More info → Run anyway**, or build it yourself from source using `.\build.ps1`.
