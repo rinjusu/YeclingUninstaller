@@ -2,6 +2,8 @@
 
 A fast, native Windows desktop uninstaller built in C# / WPF — inspired by **Bulk Crap Uninstaller (BCU)** and **Uninstall Tool**. Compiles into a single, zero-dependency standalone `.exe`.
 
+![Yecling Uninstaller screenshot](Assets/screenshot.png)
+
 ## Features
 
 - **Unified App Discovery**: Scans 64-bit & 32-bit `HKLM` and `HKCU` Windows Uninstall registries as well as **Microsoft Store (AppX)** packages, extracting real app icons asynchronously.

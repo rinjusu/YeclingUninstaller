@@ -53,7 +53,7 @@ namespace YeclingUninstaller.Views
             string appName = (AppNameBox.Text ?? string.Empty).Trim();
             if (string.IsNullOrWhiteSpace(appName))
             {
-                MessageBox.Show(this, "Please enter an application name to scan (for example, WinRAR).", "App Name Required", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(this, "Please enter an application name to scan.", "App Name Required", MessageBoxButton.OK, MessageBoxImage.Information);
                 AppNameBox.Focus();
                 return;
             }

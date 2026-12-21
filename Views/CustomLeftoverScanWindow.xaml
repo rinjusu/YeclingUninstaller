@@ -28,10 +28,10 @@
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" Text="App Name:" VerticalAlignment="Center" Margin="0,0,6,0"/>
                 <TextBox x:Name="AppNameBox" Grid.Column="1" Height="24" Padding="4,2" VerticalContentAlignment="Center"
-                         ToolTip="Example: WinRAR, Adobe Reader, Kate" Margin="0,0,10,0"/>
+                         ToolTip="Enter the name of the application to scan" Margin="0,0,10,0"/>
                 <TextBlock Grid.Column="2" Text="Folder (optional):" VerticalAlignment="Center" Margin="0,0,6,0"/>
                 <TextBox x:Name="FolderBox" Grid.Column="3" Height="24" Padding="4,2" VerticalContentAlignment="Center"
-                         ToolTip="Optional install folder path, e.g. C:\Program Files\WinRAR" Margin="0,0,8,0"/>
+                         ToolTip="Optional install folder path, e.g. C:\Program Files\AppName" Margin="0,0,8,0"/>
                 <Button Grid.Column="4" Content="Scan Now" Style="{StaticResource NativeButton}" FontWeight="SemiBold" Click="ScanCustom_Click"/>
             </Grid>
         </GroupBox>

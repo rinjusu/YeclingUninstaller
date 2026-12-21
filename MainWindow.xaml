@@ -198,7 +198,7 @@
                                 </Button>
 
                                 <Button Style="{StaticResource ToolbarButton}" Click="LeftoverHistory_Click"
-                                        ToolTip="Re-scan recently uninstalled apps or scan any app by name (e.g. WinRAR)">
+                                        ToolTip="Re-scan recently uninstalled apps or scan any app by name">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <Viewbox Width="13" Height="13" Margin="0,0,4,0">
                                             <Canvas Width="16" Height="16">
