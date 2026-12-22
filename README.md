@@ -1,19 +1,22 @@
 # Yecling Uninstaller
 
-A fast, native Windows desktop uninstaller built in C# / WPF — inspired by **Bulk Crap Uninstaller (BCU)** and **Uninstall Tool**. Compiles into a single, zero-dependency standalone `.exe`.
+A fast, native Windows desktop uninstaller built in C# / WPF.
+
+[![Downloads](https://img.shields.io/github/downloads/rinjusu/YeclingUninstaller/total?style=for-the-badge&label=DOWNLOADS&labelColor=555&color=4c1)](https://github.com/rinjusu/YeclingUninstaller/releases)
+[![Latest Version](https://img.shields.io/github/v/release/rinjusu/YeclingUninstaller?style=for-the-badge&label=Version&color=555555)](https://github.com/rinjusu/YeclingUninstaller/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 ![Yecling Uninstaller screenshot](Assets/screenshot.png)
 
 ## Features
 
-- **Unified App Discovery**: Scans 64-bit & 32-bit `HKLM` and `HKCU` Windows Uninstall registries as well as **Microsoft Store (AppX)** packages, extracting real app icons asynchronously.
-- **Batch Uninstaller (BCU-style)**: Check multiple apps to uninstall sequentially with progress tracking, optional **Quiet / Silent mode** (auto-detecting MSI, Inno Setup, NSIS, Squirrel, WiX, and AppX), and combined leftover cleanup afterward.
-- **Deep Leftover Scanner & Safe Cleaner**: Automatically scans remaining install folders, `AppData` (`Local`/`Roaming`/`LocalLow`), `ProgramData`, Start Menu/Desktop shortcuts, and `SOFTWARE` registry keys.
+- **Unified App Discovery**: Scans 64-bit & 32-bit well as **Microsoft Store (AppX)** packages.
+- **Deep Leftover Scanner & Safe Cleaner**: Automatically scans remaining install folders.
   - Built-in **PathSafetyGuard** blocks protected OS directories and broad vendor roots.
   - Defaults to moving files/folders to the **Recycle Bin**.
-  - Automatically exports `.reg` backups to `%LOCALAPPDATA%\YeclingUninstaller\Backups\` before deleting any registry key.
+  - Automatically exports .reg backups to `%LOCALAPPDATA%\YeclingUninstaller\Backups\` before deleting any registry key.
 - **Force Remove**: Cleanly removes broken or orphaned uninstall registry entries and scans for remnants.
-- **Startup Programs Manager**: View, enable/disable (using Windows' native `StartupApproved` state synced with Task Manager), or delete startup entries across Registry `Run` keys and Startup folders.
+- **Startup Programs Manager**: View, enable/disable using Windows native `StartupApproved` state with Task Manager, or delete startup entries across Registry `Run` keys and Startup folders.
 - **Inspector & Power Tools**: Instant search (`Ctrl+F`), category filters (Win32, Store, >100 MB, Last 30 Days, Orphaned), System Component / Windows Update toggles, RegEdit jump, Install Folder shortcut, System Restore shortcut, CSV/JSON export, Light/Dark theme toggle, and one-click **Run as Admin**.
 
 ## Building & Testing
@@ -32,7 +35,7 @@ bin\Release\YeclingUninstaller.exe
 
 ## Safety Note
 
-Always review items carefully before deleting them—especially when running **Scan Leftovers** on an app that is still installed. By default, deleted files are sent to the **Recycle Bin** and removed registry keys are backed up as `.reg` files in `%LOCALAPPDATA%\YeclingUninstaller\Backups\`.
+Always review items carefully before deleting them—especially when running **Scan Leftovers** on an app that is still installed. By default, deleted files are sent to the **Recycle Bin** and removed registry keys are backed up as **.reg** files in `%LOCALAPPDATA%\YeclingUninstaller\Backups\`.
 
 ## License
 
