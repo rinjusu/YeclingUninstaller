@@ -10,14 +10,14 @@ A fast, native Windows desktop uninstaller built in C# / WPF.
 
 ## Features
 
-- **Unified App Discovery**: Scans 64-bit & 32-bit well as **Microsoft Store (AppX)** packages.
+- **Unified App Discovery**: Scans 64-bit & 32-bit Win32 apps as well as **Microsoft Store (AppX)** packages.
 - **Deep Leftover Scanner & Safe Cleaner**: Automatically scans remaining install folders.
   - Built-in **PathSafetyGuard** blocks protected OS directories and broad vendor roots.
   - Defaults to moving files/folders to the **Recycle Bin**.
   - Automatically exports .reg backups to `%LOCALAPPDATA%\YeclingUninstaller\Backups\` before deleting any registry key.
 - **Force Remove**: Cleanly removes broken or orphaned uninstall registry entries and scans for remnants.
 - **Startup Programs Manager**: View, enable/disable using Windows native `StartupApproved` state with Task Manager, or delete startup entries across Registry `Run` keys and Startup folders.
-- **Inspector & Power Tools**: Instant search (`Ctrl+F`), category filters (Win32, Store, >100 MB, Last 30 Days, Orphaned), System Component / Windows Update toggles, RegEdit jump, Install Folder shortcut, System Restore shortcut, CSV/JSON export, Light/Dark theme toggle, and one-click **Run as Admin**.
+- **Inspector & Power Tools**: Instant search (`Ctrl+F`), category filters (Win32, Store, >100 MB, Last 30 Days, Orphaned), System Component / Windows Update toggles, RegEdit jump, Install Folder shortcut, System Restore shortcut, CSV/JSON export, and one-click **Run as Admin**.
 
 ## Building & Testing
 
