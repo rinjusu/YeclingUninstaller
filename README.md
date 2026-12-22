@@ -1,10 +1,10 @@
 # Yecling Uninstaller
 
-A fast, native Windows desktop uninstaller built in C# / WPF.
-
 [![Downloads](https://img.shields.io/github/downloads/rinjusu/YeclingUninstaller/total?style=for-the-badge&label=DOWNLOADS&labelColor=555&color=4c1)](https://github.com/rinjusu/YeclingUninstaller/releases)
 [![Latest Version](https://img.shields.io/github/v/release/rinjusu/YeclingUninstaller?style=for-the-badge&label=Version&color=555555)](https://github.com/rinjusu/YeclingUninstaller/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+
+A fast, native Windows desktop uninstaller built in C# / WPF.
 
 ![Yecling Uninstaller screenshot](Assets/screenshot.png)
 
